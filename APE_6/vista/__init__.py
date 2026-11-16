@@ -1,0 +1,1 @@
+"""Vista: consola y graficas."""

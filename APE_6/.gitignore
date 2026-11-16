@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+java/*.class
+resultados/*.png
+resultados/*.csv
