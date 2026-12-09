@@ -202,7 +202,6 @@ java -cp java ValidacionLCG 10000
   `requirements.txt`.
 - **`javac: command not found`:** instale un JDK (por ejemplo,
   `sudo apt install default-jdk` en Ubuntu/Debian).
-- **Graficas sin ventana:** se usa el backend `Agg`; las imagenes se guardan
-  en `resultados/`, no se abren ventanas.
+- **Solo guardar graficas (sin ventana):** ejecute `python validacion_lcg.py --no-mostrar`. Por defecto tambien se muestran en una ventana.
 - **Permisos en Windows:** si PowerShell bloquea la activacion del entorno,
   ejecute `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.

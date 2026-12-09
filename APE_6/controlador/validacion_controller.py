@@ -82,7 +82,7 @@ def _guardar_resumen(resultados: dict) -> None:
 
 
 def ejecutar_validacion(
-    n: int = 10_000, k: int = 10, alfa: float = 0.05
+    n: int = 10_000, k: int = 10, alfa: float = 0.05, mostrar: bool = True
 ) -> dict:
     """Ejecuta la practica completa para LCG bueno y LCG malo."""
     DIR_RESULTADOS.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,7 @@ def ejecutar_validacion(
         resultados[configuracion.nombre] = {"chi": chi, "ks": ks}
 
     mostrar_resumen_comparativo(resultados)
-    graficar_comparativa(resultados, DIR_RESULTADOS / "comparativa.png")
+    graficar_comparativa(resultados, DIR_RESULTADOS / "comparativa.png", mostrar=mostrar)
     _guardar_resumen(resultados)
 
     print(f"\nResultados guardados en: {DIR_RESULTADOS}")

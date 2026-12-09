@@ -1,10 +1,6 @@
-"""Vista: generacion de graficas con matplotlib (backend sin ventana)."""
+"""Vista: generacion y visualizacion de graficas con matplotlib."""
 
 from pathlib import Path
-
-import matplotlib
-
-matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -82,7 +78,7 @@ def graficar_ks(resultado: dict, ruta: Path, nombre: str = "") -> None:
     plt.close(fig)
 
 
-def graficar_comparativa(resultados: dict, ruta: Path) -> None:
+def graficar_comparativa(resultados: dict, ruta: Path, mostrar: bool = True) -> None:
     """Figura 2x2: Chi-cuadrado y KS para cada configuracion."""
     nombres = list(resultados.keys())
     fig, axes = plt.subplots(2, 2, figsize=(15, 10))
@@ -94,4 +90,7 @@ def graficar_comparativa(resultados: dict, ruta: Path) -> None:
     fig.suptitle("Comparativa: LCG con buenos vs. malos parametros", fontsize=13)
     fig.tight_layout()
     fig.savefig(ruta, dpi=150)
-    plt.close(fig)
+    if mostrar:
+        plt.show()
+    else:
+        plt.close(fig)
